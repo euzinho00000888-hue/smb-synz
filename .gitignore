@@ -1,0 +1,4 @@
+*.love
+*.apk
+love-android/
+out/

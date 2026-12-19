@@ -1,0 +1,81 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # necessario so para publicar o APK em "Releases" quando voce cria uma tag
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LOVE_ANDROID_REF: '11.5'          # versao do love-android (tag/branch)
+      APP_NAME: 'SMB SYNZZ Remaster'    # nome que aparece no celular
+
+    steps:
+      - name: Baixar o codigo do jogo
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Empacotar o jogo em game.love
+        run: |
+          zip -9 -r game.love . -x '.git/*' '.github/*' '*.love' '*.apk' 'README.md'
+          ls -lh game.love
+
+      - name: Baixar o love-android (com submodulos)
+        run: |
+          git clone --recurse-submodules --depth 1 --branch "$LOVE_ANDROID_REF" \
+            https://github.com/love2d/love-android.git love-android
+
+      - name: Colocar o jogo dentro do app
+        run: |
+          mkdir -p love-android/app/src/embed/assets
+          cp game.love love-android/app/src/embed/assets/game.love
+
+      - name: Permissao de acessar todos os arquivos (importar personagens de qualquer pasta)
+        run: |
+          MANIFEST=love-android/app/src/main/AndroidManifest.xml
+          sed -i '0,/<application/s//<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" \/>\n    <application/' "$MANIFEST"
+          grep -n "MANAGE_EXTERNAL_STORAGE" "$MANIFEST"
+
+      - name: Nome do app
+        run: |
+          for f in love-android/app/src/embed/res/values/strings.xml love-android/app/src/main/res/values/strings.xml; do
+            [ -f "$f" ] && sed -i "s|<string name=\"app_name\">[^<]*</string>|<string name=\"app_name\">${APP_NAME}</string>|" "$f" || true
+          done
+
+      - name: Aceitar licencas do Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Compilar o APK (a primeira vez demora, ~15 min)
+        working-directory: love-android
+        run: ./gradlew assembleEmbedNoRecordDebug --no-daemon --stacktrace
+
+      - name: Separar o APK
+        run: |
+          mkdir -p out
+          APK=$(find love-android/app/build/outputs/apk -name '*.apk' | head -n 1)
+          echo "APK encontrado: $APK"
+          cp "$APK" "out/SMB-SYNZZ-Remaster.apk"
+
+      - name: Guardar o APK (aba Actions > Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/SMB-SYNZZ-Remaster.apk
+
+      - name: Publicar em Releases (somente quando for uma tag vX.Y)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/SMB-SYNZZ-Remaster.apk --title "$GITHUB_REF_NAME" --generate-notes

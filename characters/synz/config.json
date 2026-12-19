@@ -1,0 +1,236 @@
+{
+	"name": "Synz",
+	"defaultcolors": [
+		[
+			[
+				0,
+				0,
+				255
+			],
+			[
+				0,
+				255,
+				255
+			],
+			[
+				79,
+				158,
+				186
+			]
+		],
+		[
+			[
+				255,
+				70,
+				70
+			],
+			[
+				255,
+				210,
+				210
+			],
+			[
+				170,
+				50,
+				60
+			]
+		],
+		[
+			[
+				0,
+				170,
+				60
+			],
+			[
+				170,
+				255,
+				170
+			],
+			[
+				40,
+				120,
+				80
+			]
+		],
+		[
+			[
+				150,
+				60,
+				230
+			],
+			[
+				230,
+				190,
+				255
+			],
+			[
+				100,
+				60,
+				160
+			]
+		]
+	],
+	"flowercolor": [
+		[
+			255,
+			255,
+			255
+		],
+		[
+			252,
+			152,
+			56
+		],
+		[
+			216,
+			40,
+			0
+		]
+	],
+	"iceflowercolor": [
+		[
+			225,
+			255,
+			255
+		],
+		[
+			60,
+			188,
+			252
+		],
+		[
+			30,
+			100,
+			200
+		]
+	],
+	"superballcolor": [
+		[
+			100,
+			100,
+			50
+		],
+		[
+			230,
+			230,
+			180
+		],
+		[
+			160,
+			160,
+			100
+		]
+	],
+	"smallducking": false,
+	"swimpushframes": 1,
+	"fenceframes": 2,
+	"smallduckingframes": 1,
+	"smalloffsetX": 6,
+	"smalloffsetY": 3,
+	"smallquadcenterX": 11,
+	"smallquadcenterY": 10,
+	"smallquadwidth": 20,
+	"smallquadheight": 20,
+	"smallimgwidth": 380,
+	"smallimgheight": 24,
+	"shrinkquadcenterX": 9,
+	"shrinkquadcenterY": 32,
+	"shrinkoffsetY": -3,
+	"shrinkquadcenterY2": 16,
+	"growquadwidth": 20,
+	"growquadheight": 24,
+	"growquadcenterY": 16,
+	"growquadcenterY2": 10,
+	"bigquadcenterY": 20,
+	"bigquadcenterX": 9,
+	"bigoffsetY": -3,
+	"bigoffsetX": 6,
+	"bigquadwidth": 20,
+	"bigquadheight": 36,
+	"bigimgwidth": 340,
+	"bigimgheight": 36,
+	"duckquadcenterY": 26,
+	"duckoffsetY": 3,
+	"hammerquadcenterY": 20,
+	"hammerquadcenterX": 9,
+	"hammeroffsetY": -3,
+	"hammeroffsetX": 6,
+	"hammerquadwidth": 20,
+	"hammerquadheight": 36,
+	"hammerimgwidth": 340,
+	"hammerimgheight": 36,
+	"frogquadcenterY": 24,
+	"frogquadcenterX": 9,
+	"frogoffsetY": -1,
+	"frogoffsetX": 6,
+	"frogquadwidth": 20,
+	"frogquadheight": 36,
+	"frogimgwidth": 340,
+	"frogimgheight": 36,
+	"raccoonquadcenterY": 20,
+	"raccoonquadcenterX": 14,
+	"raccoonoffsetY": -3,
+	"raccoonoffsetX": 6,
+	"raccoonquadwidth": 26,
+	"raccoonquadheight": 36,
+	"raccoonimgwidth": 754,
+	"raccoonimgheight": 36,
+	"raccoonhatoffsetX": -5,
+	"raccoonhatspinoffsetX": -1,
+	"hugeoffsetX": 18,
+	"hugeoffsetY": -41,
+	"hugequadcenterX": 9,
+	"hugequadcenterY": 20,
+	"hugeclassicoffsetX": 12,
+	"hugeclassicoffsetY": -1,
+	"hugeclassicquadcenterX": 11,
+	"hugeclassicquadcenterY": 10,
+	"hugeclassicduckquadcenterY": 22,
+	"hugeclassicduckoffsetY": 7,
+	"capequadwidth": 34,
+	"capequadheight": 36,
+	"capeimgwidth": 986,
+	"capeimgheight": 36,
+	"capequadcenterY": 20,
+	"capequadcenterX": 17,
+	"capeoffsetY": -3,
+	"capeoffsetX": 6,
+	"^_comment": "these are specifically for the cape image",
+	"capeimgoffsetX": 0,
+	"capeimgoffsetY": 0,
+	"capeimgduckingoffsetY": -6,
+	"capeimgfenceoffsetX": -9,
+	"capeimgfireenemyoffsetX": 8,
+	"tinyoffsetX": 3,
+	"tinyoffsetY": 4,
+	"tinyquadcenterX": 5,
+	"tinyquadcenterY": 6,
+	"tinyquadwidth": 10,
+	"tinyquadheight": 10,
+	"tinyimgwidth": 190,
+	"tinyimgheight": 24,
+	"shellquadcenterY": 20,
+	"shellquadcenterX": 9,
+	"shelloffsetY": -3,
+	"shelloffsetX": 6,
+	"shellquadwidth": 20,
+	"shellquadheight": 36,
+	"shellimgwidth": 400,
+	"shellimgheight": 36,
+	"boomerangquadcenterY": 20,
+	"boomerangquadcenterX": 9,
+	"boomerangoffsetY": -3,
+	"boomerangoffsetX": 6,
+	"boomerangquadwidth": 20,
+	"boomerangquadheight": 36,
+	"boomerangimgwidth": 340,
+	"boomerangimgheight": 36,
+	"colorables": [
+		"head",
+		"body",
+		"outline"
+	],
+	"nopointing": true,
+	"portalgunoverlay": true,
+	"hats": false
+}
