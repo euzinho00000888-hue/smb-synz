@@ -16,6 +16,7 @@ jobs:
     env:
       LOVE_ANDROID_REF: '11.5'          # versao do love-android (tag/branch)
       APP_NAME: 'SMB SYNZZ Remaster'    # nome que aparece no celular
+      APP_ID: 'com.synz.smbremaster'    # pacote do app (unico, diferente do LOVE)
 
     steps:
       - name: Baixar o codigo do jogo
@@ -48,10 +49,30 @@ jobs:
           sed -i '0,/<application/s//<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" \/>\n    <application/' "$MANIFEST"
           grep -n "MANAGE_EXTERNAL_STORAGE" "$MANIFEST"
 
-      - name: Nome do app
+      - name: Personalizar o app (nome, pacote e icone)
         run: |
-          for f in love-android/app/src/embed/res/values/strings.xml love-android/app/src/main/res/values/strings.xml; do
-            [ -f "$f" ] && sed -i "s|<string name=\"app_name\">[^<]*</string>|<string name=\"app_name\">${APP_NAME}</string>|" "$f" || true
+          cd love-android
+          # pacote (applicationId) proprio, para nao ser confundido com o LOVE oficial
+          for f in app/build.gradle app/build.gradle.kts; do
+            [ -f "$f" ] || continue
+            sed -i -E "s/applicationId([ =]+)[\"'][^\"']*[\"']/applicationId\1\"${APP_ID}\"/g" "$f"
+            sed -i -E "s/applicationIdSuffix([ =]+)[\"'][^\"']*[\"']/applicationIdSuffix\1\"\"/g" "$f"
+            echo "--- $f"; grep -n "applicationId" "$f" || true
+          done
+          # nome que aparece no celular (aplicativo e activity)
+          MANIFEST=app/src/main/AndroidManifest.xml
+          sed -i -E "s|android:label=\"[^\"]*\"|android:label=\"${APP_NAME}\"|g" "$MANIFEST"
+          grep -n "android:label" "$MANIFEST" || true
+          # nome tambem nos recursos de texto
+          grep -rl 'name="app_name"' app/src --include=strings.xml | while read f; do
+            sed -i -E "s|(<string name=\"app_name\"[^>]*>)[^<]*(</string>)|\1${APP_NAME}\2|" "$f"
+            echo "strings: $f"
+          done
+          # icone: troca todos os icones do love pelo icone do jogo, no tamanho certo
+          find app/src \( -name 'love*.png' -o -name 'ic_launcher*.png' \) | while read f; do
+            size=$(identify -format '%wx%h' "$f")
+            convert ../assets/icon.png -resize "${size}!" "$f"
+            echo "icone: $f ($size)"
           done
 
       - name: Aceitar licencas do Android SDK
