@@ -40,8 +40,13 @@ jobs:
 
       - name: Colocar o jogo dentro do app
         run: |
-          mkdir -p love-android/app/src/embed/assets
-          cp game.love love-android/app/src/embed/assets/game.love
+          # nos dois lugares: qualquer variante (embed/normal) enxerga o jogo dentro do APK
+          for d in love-android/app/src/embed/assets love-android/app/src/main/assets; do
+            mkdir -p "$d"
+            cp game.love "$d/game.love"
+          done
+          echo "--- pastas do love-android/app/src"; ls love-android/app/src
+          echo "--- build.gradle (flavors/assets)"; grep -n -i "flavor\|embed\|noCompress\|assets" love-android/app/build.gradle || true
 
       - name: Permissao de acessar todos os arquivos (importar personagens de qualquer pasta)
         run: |
@@ -89,6 +94,21 @@ jobs:
       - name: Compilar o APK (a primeira vez demora, ~15 min)
         working-directory: love-android
         run: ./gradlew assembleEmbedNoRecordDebug --no-daemon --stacktrace
+
+      - name: Verificar o APK (jogo embutido, pacote e nome)
+        run: |
+          APKS=$(find love-android/app/build/outputs/apk -name '*.apk')
+          echo "APKs gerados:"; echo "$APKS"
+          for APK in $APKS; do
+            echo "=== $APK"
+            unzip -l "$APK" | grep -E "assets/(game.love|main.lua)" || echo "!!! JOGO NAO ESTA DENTRO DO APK"
+            AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort | tail -n 1)
+            "$AAPT" dump badging "$APK" | grep -E "^package:|application-label:" || true
+          done
+          # falha se o jogo nao foi embutido
+          for APK in $APKS; do
+            unzip -l "$APK" | grep -qE "assets/(game.love|main.lua)" || { echo "APK sem jogo"; exit 1; }
+          done
 
       - name: Separar o APK
         run: |
