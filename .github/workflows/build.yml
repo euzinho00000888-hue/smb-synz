@@ -59,6 +59,11 @@ jobs:
             sed -i -E "s/applicationIdSuffix([ =]+)[\"'][^\"']*[\"']/applicationIdSuffix\1\"\"/g" "$f"
             echo "--- $f"; grep -n "applicationId" "$f" || true
           done
+          # o love-android le o pacote de gradle.properties (app.application_id)
+          if [ -f gradle.properties ]; then
+            sed -i -E "s/^(app\.application_id[ ]*=).*/\1${APP_ID}/" gradle.properties
+            echo "--- gradle.properties"; grep -n "^app\." gradle.properties || true
+          fi
           # nome que aparece no celular (aplicativo e activity)
           MANIFEST=app/src/main/AndroidManifest.xml
           sed -i -E "s|android:label=\"[^\"]*\"|android:label=\"${APP_NAME}\"|g" "$MANIFEST"
@@ -68,6 +73,9 @@ jobs:
             sed -i -E "s|(<string name=\"app_name\"[^>]*>)[^<]*(</string>)|\1${APP_NAME}\2|" "$f"
             echo "strings: $f"
           done
+          # icone: precisa do ImageMagick
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
           # icone: troca todos os icones do love pelo icone do jogo, no tamanho certo
           find app/src \( -name 'love*.png' -o -name 'ic_launcher*.png' \) | while read f; do
             size=$(identify -format '%wx%h' "$f")
